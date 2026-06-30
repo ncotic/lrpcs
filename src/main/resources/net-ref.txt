@@ -1,0 +1,29 @@
+1x - user success
+
+10 - user info
+11 - register success
+12 - login success
+13 - logout success
+
+2x - user failure
+
+20 - user not found
+21 - username taken
+22 - invalid login
+23 - invalid token
+
+3x - message success
+
+30 -
+
+5x - shard success
+
+50 - shard info
+51 - shard create
+52 - shard delete
+53 - shard join
+54 - shard leave
+
+6x - shard failure
+
+5x - channel
