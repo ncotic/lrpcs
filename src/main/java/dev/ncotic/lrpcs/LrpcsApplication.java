@@ -7,8 +7,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class LrpcsApplication {
 
     static void main(String[] args) {
-        IO.println(System.currentTimeMillis());
+
         SpringApplication.run(LrpcsApplication.class, args);
+
     }
 
 }

@@ -6,4 +6,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ShardRepository extends CrudRepository<Shard, Long> {
+
+    Shard findByShardId(Long shardId);
+
 }

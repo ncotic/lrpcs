@@ -1,0 +1,8 @@
+register account;
+
+login -\ (CLEANUP SHOULD BE CALLED HERE)
+       | - session key !!!
+             |
+websocket -\ V
+           | > identify -\
+                         | - session key linked to active socket (1 at a time);

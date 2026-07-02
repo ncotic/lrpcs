@@ -7,20 +7,24 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
+import java.util.concurrent.TimeUnit;
+
 @Entity
 public class Session {
 
     @Id
     private final String sessionKey = MD5.hashLong(SUID.getNew());
     private final long createdAt = System.currentTimeMillis();
-    private long expiresAt = System.currentTimeMillis() + 64800000;
+    private long expiresAt = System.currentTimeMillis() + TimeUnit.HOURS.toMillis(6);
 
     @ManyToOne
     @JoinColumn(name = "user")
     private User user;
 
     public Session(User user) {
+
         this.user = user;
+
     }
 
     public Session() {}
@@ -38,7 +42,7 @@ public class Session {
     }
 
     public void updateExpiry() {
-        this.expiresAt = System.currentTimeMillis() + 64800000;
+        this.expiresAt = System.currentTimeMillis() + TimeUnit.HOURS.toMillis(6);
     }
 
     public User getUser() {

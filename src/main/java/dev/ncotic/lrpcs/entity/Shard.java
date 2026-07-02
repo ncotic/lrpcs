@@ -1,31 +1,38 @@
 package dev.ncotic.lrpcs.entity;
 
 import dev.ncotic.lrpcs.util.SUID;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
+
+import java.util.Set;
 
 @Entity
 public class Shard {
 
     @Id
-    private final Long id = SUID.getNew();
+    private final Long shardId = SUID.getNew();
     private String name;
 
     @ManyToOne
-    @JoinColumn(name = "user")
-    private User user;
+    @JoinColumn(name = "owner")
+    private User owner;
 
-    public Shard(String name, User user) {
+    @OneToMany(mappedBy = "shard")
+    private Set<Message> messageList;
+
+//    @ManyToMany(mappedBy = "users")
+//    private Set<User> joinedUserList;
+
+    public Shard(String name, User owner) {
+
         this.name = name;
-        this.user = user;
+        this.owner = owner;
+
     }
 
     public Shard() {}
 
-    public Long getId() {
-        return id;
+    public Long getShardId() {
+        return shardId;
     }
 
     public String getName() {
@@ -36,12 +43,16 @@ public class Shard {
         this.name = name;
     }
 
-    public User getUser() {
-        return user;
+    public User getOwner() {
+        return owner;
     }
 
-    public void setUser(User user) {
-        this.user = user;
+    public void setOwner(User owner) {
+        this.owner = owner;
     }
+
+//    public Set<User> getJoinedUserList() {
+//        return joinedUserList;
+//    }
 
 }

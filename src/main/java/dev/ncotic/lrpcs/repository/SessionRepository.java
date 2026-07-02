@@ -14,4 +14,8 @@ public interface SessionRepository extends CrudRepository<Session, Long> {
 
     List<Session> findByUser(User user);
 
+    void removeSessionBySessionKey(String sessionKey);
+
+    void removeAllSessionsByUser(User user);
+
 }

@@ -1,4 +1,4 @@
-package dev.ncotic.lrpcs.controller;
+package dev.ncotic.lrpcs.network.controller;
 
 import dev.ncotic.lrpcs.entity.Session;
 import dev.ncotic.lrpcs.entity.User;
@@ -23,52 +23,58 @@ public class UserController {
 
     @Autowired
     public UserController(SessionRepository sessions, UserRepository users) {
+
         this.sessions = sessions;
         this.users = users;
+
     }
 
     @PostMapping("/account/register")
     public ResponseEntity<? extends Response> register(@RequestBody LoginRequest request) {
-        if (request.getUsername() == null || request.getPassword() == null || request.getUsername().isEmpty() || request.getPassword().isEmpty()) {
-            return ResponseEntity.status(400).body(new Response(22));
-        }
 
-        if (this.users.getByUsername(request.getUsername()) != null) {
+        if (request.getUsername() == null || request.getPassword() == null || request.getUsername().isEmpty() || request.getPassword().isEmpty())
+            return ResponseEntity.status(400).body(new Response(22));
+
+        if (this.users.getByUsername(request.getUsername()) != null)
             return ResponseEntity.status(400).body(new Response(21));
-        }
 
         User user = new User(request.getUsername(), MD5.hashString(request.getPassword()));
         this.users.save(user);
 
         return ResponseEntity.status(200).body(new Response(11));
+
     }
 
     @PostMapping("/account/login")
     public ResponseEntity<? extends Response> login(@RequestBody LoginRequest request) {
-        if (request.getUsername() == null || request.getPassword() == null || request.getUsername().isEmpty() || request.getPassword().isEmpty()) {
-            return ResponseEntity.status(400).body(new Response(22));
-        }
 
-        IO.println(request.getUsername());
+        if (request.getUsername() == null || request.getPassword() == null || request.getUsername().isEmpty() || request.getPassword().isEmpty())
+            return ResponseEntity.status(400).body(new Response(22));
 
         User user = this.users.getByUsername(request.getUsername());
 
-        if (user == null || !Objects.equals(user.getPassword(), MD5.hashString(request.getPassword()))) {
+        if (user == null || !Objects.equals(user.getPassword(), MD5.hashString(request.getPassword())))
             return ResponseEntity.status(400).body(new Response(22));
-        }
 
         Session session = new Session(user);
         sessions.save(session);
 
         return ResponseEntity.status(200).body(new Response(12, "user_id", user.getUserId(), "session_key", session.getSessionKey()));
+
     }
 
     @PostMapping("/account/logout")
     public ResponseEntity<? extends Response> logOut(@RequestBody AuthorizedRequest request) {
-//        if (sessions.removeSession(, request.getSessionKey())) {
-//            return ResponseEntity.status(400).body(new Response(23));
-//        }
-        return ResponseEntity.status(200).body(new Response(13));
+
+        if (sessions.findBySessionKey(request.getSessionKey()) != null) {
+
+            sessions.removeSessionBySessionKey(request.getSessionKey());
+            return ResponseEntity.status(200).body(new Response(23));
+
+        }
+
+        return ResponseEntity.status(400).body(new Response(13));
+
     }
 
 }

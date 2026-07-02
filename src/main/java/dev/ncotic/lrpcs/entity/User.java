@@ -1,11 +1,9 @@
 package dev.ncotic.lrpcs.entity;
 
 import dev.ncotic.lrpcs.util.SUID;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 
-import java.util.List;
+import java.util.Set;
 
 @Entity
 public class User {
@@ -15,15 +13,31 @@ public class User {
     private String username;
     private String password;
 
-    @OneToMany(mappedBy = "user")
-    private List<Session> sessionList;
+    /*
+        TODO for permissions of users
+         eg stuff like an owner role which allows full control of the server
+         maybe stuff like admin for being able to handle user stuff like invalidating all sessions
+     */
+
+    private int rights;
 
     @OneToMany(mappedBy = "user")
-    private List<Shard> shardList;
+    private Set<Session> sessionList;
+
+    @OneToMany(mappedBy = "owner")
+    private Set<Shard> ownedShardList;
+
+    // broken while working on the shards
+
+//    @ManyToMany
+//    @JoinColumn(name = "users")
+//    private Set<Shard> joinedShardList;
 
     public User(String username, String password) {
+
         this.username = username;
         this.password = password;
+
     }
 
     public User() {}
@@ -48,20 +62,24 @@ public class User {
         this.password = password;
     }
 
-    public List<Session> getSessionList() {
+    public Set<Session> getSessionList() {
         return sessionList;
     }
 
-    public void setSessionList(List<Session> sessionList) {
-        this.sessionList = sessionList;
+    public Set<Shard> getOwnedShardList() {
+        return ownedShardList;
     }
 
-    public List<Shard> getShardList() {
-        return shardList;
-    }
-
-    public void setShardList(List<Shard> shardList) {
-        this.shardList = shardList;
-    }
+//    public Set<Shard> getJoinedShardList() {
+//        return joinedShardList;
+//    }
+//
+//    public void joinShard(Shard shard) {
+//        joinedShardList.add(shard);
+//    }
+//
+//    public void leaveShard(Shard shard) {
+//        joinedShardList.remove(shard);
+//    }
 
 }

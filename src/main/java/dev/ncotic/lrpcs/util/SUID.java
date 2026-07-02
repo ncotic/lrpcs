@@ -11,16 +11,18 @@ public class SUID {
     private static int counter;
 
     public static long getNew() {
+
         long time = System.currentTimeMillis();
 
         if (time != previousTime) counter = 0;
 
-        long id = Long.parseLong(time + "" + counter + "" + random.nextInt(100, 800));
+        long id = Long.parseLong(time + "" + counter + "" + random.nextInt(100, 999));
         counter++;
 
         previousTime = time;
 
         return id;
+
     }
 
 }
