@@ -9,6 +9,6 @@ public interface UserRepository extends CrudRepository<User, Long> {
 
     User getByUsername(String username);
 
-    User findByUserId(Long userId);
+    User findByUserId(long userId);
 
 }

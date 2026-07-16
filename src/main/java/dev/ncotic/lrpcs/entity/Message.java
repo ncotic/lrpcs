@@ -7,27 +7,43 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import org.hibernate.annotations.PartitionKey;
 
+import java.util.HashSet;
+
 @Entity
 public class Message {
 
     @Id
-    private final Long id = SUID.getNew();
+    private final long messageId = SUID.getNew();
 
     @PartitionKey
-    @ManyToOne
-    @JoinColumn(name = "shard")
-    private Shard shard;
+    private long parentId;
 
-    public Message(Shard shard) {
+    private long userId;
 
-        this.shard = shard;
+    private String content;
 
+    public Message(long parentId, long userId, String content) {
+        this.parentId = parentId;
+        this.userId = userId;
+        this.content = content;
     }
 
     public Message() {}
 
-    public Long getId() {
-        return id;
+    public long getMessageId() {
+        return messageId;
+    }
+
+    public long getParentId() {
+        return parentId;
+    }
+
+    public long getUserId() {
+        return userId;
+    }
+
+    public String getContent() {
+        return content;
     }
 
 }

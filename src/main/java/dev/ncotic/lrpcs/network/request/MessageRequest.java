@@ -2,11 +2,11 @@ package dev.ncotic.lrpcs.network.request;
 
 public class MessageRequest extends AuthorizedRequest {
 
-    private Long shardId;
+    private long parentId;
     private String message;
 
-    public Long getShardId() {
-        return shardId;
+    public long getParentId() {
+        return parentId;
     }
 
     public String getMessage() {

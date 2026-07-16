@@ -2,20 +2,26 @@ package dev.ncotic.lrpcs.repository;
 
 import dev.ncotic.lrpcs.entity.Session;
 import dev.ncotic.lrpcs.entity.User;
+import jakarta.transaction.Transactional;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import java.util.HashSet;
+import java.util.Optional;
 
 @Repository
 public interface SessionRepository extends CrudRepository<Session, Long> {
 
     Session findBySessionKey(String sessionKey);
 
-    List<Session> findByUser(User user);
+    HashSet<Session> findAllByUser(User user);
 
-    void removeSessionBySessionKey(String sessionKey);
+    Optional<Session> findTopByUserOrderByCreatedAtAsc(User user);
 
-    void removeAllSessionsByUser(User user);
+    @Transactional
+    void deleteSessionBySessionKey(String sessionKey);
+
+    @Transactional
+    void deleteAllSessionsByUser(User user);
 
 }

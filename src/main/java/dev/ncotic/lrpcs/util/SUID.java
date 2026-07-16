@@ -11,7 +11,6 @@ public class SUID {
     private static int counter;
 
     public static long getNew() {
-
         long time = System.currentTimeMillis();
 
         if (time != previousTime) counter = 0;
@@ -22,7 +21,6 @@ public class SUID {
         previousTime = time;
 
         return id;
-
     }
 
 }

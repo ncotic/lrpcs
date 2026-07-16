@@ -2,9 +2,9 @@ package dev.ncotic.lrpcs.network.request;
 
 public class GenericShardRequest extends AuthorizedRequest {
 
-    private Long shardId;
+    private long shardId;
 
-    public Long getShardId() {
+    public long getShardId() {
         return shardId;
     }
 

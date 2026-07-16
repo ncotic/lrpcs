@@ -7,12 +7,11 @@ import java.util.Map;
 
 public class Response {
 
-    private int type;
+    private final int type;
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private Map<Object, Object> data;
 
     public Response(int type, Object... data) {
-
         this.type = type;
 
         if (data.length % 2 != 0 || data.length == 0) return;
@@ -21,7 +20,6 @@ public class Response {
 
         for (int i = 0; i < data.length; i += 2)
             this.data.put(data[i], data[i + 1]);
-
     }
 
     public int getType() {

@@ -1,9 +1,16 @@
+x - general failure
+
+0 - bad request
+1 - input length
+
 1x - user success
 
 10 - user info
-11 - register success
-12 - login success
-13 - logout success
+11 - create success
+12 - delete success
+13 - login success
+14 - logout success
+15 - joined shards
 
 2x - user failure
 
@@ -21,7 +28,8 @@
 
 4x - message failure
 
-
+40 - message not found
+41
 
 5x - shard success
 
@@ -30,15 +38,25 @@
 52 - shard delete
 53 - shard join
 54 - shard leave
+55 - shard channels
 
 6x - shard failure
 
 60 - shard not found
 61 - already in shard
-62 - not in shard
-63 - don't own shard
-64 - banned from shard
+62 - don't own shard
+63 - banned from shard
 
-5x - channel success
+7x - channel success
 
-6x - channel failure
+70 - channel info
+71 - channel create
+72 - channel delete
+73 - channel join
+74 - channel leave
+75 - channel messages
+
+8x - channel failure
+
+80 - channel not found
+81 - channel already exists

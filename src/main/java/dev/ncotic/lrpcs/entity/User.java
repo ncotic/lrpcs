@@ -9,7 +9,7 @@ import java.util.Set;
 public class User {
 
     @Id
-    private final Long userId = SUID.getNew();
+    private final long userId = SUID.getNew();
     private String username;
     private String password;
 
@@ -17,32 +17,24 @@ public class User {
         TODO for permissions of users
          eg stuff like an owner role which allows full control of the server
          maybe stuff like admin for being able to handle user stuff like invalidating all sessions
-     */
 
-    private int rights;
+         maybe store it as a string and allow custom roles to be defined with specific permissions,
+         could build some sort of parsed system for that
+     */
 
     @OneToMany(mappedBy = "user")
     private Set<Session> sessionList;
 
-    @OneToMany(mappedBy = "owner")
-    private Set<Shard> ownedShardList;
-
     // broken while working on the shards
 
-//    @ManyToMany
-//    @JoinColumn(name = "users")
-//    private Set<Shard> joinedShardList;
-
     public User(String username, String password) {
-
         this.username = username;
         this.password = password;
-
     }
 
     public User() {}
 
-    public Long getUserId() {
+    public long getUserId() {
         return userId;
     }
 
@@ -64,10 +56,6 @@ public class User {
 
     public Set<Session> getSessionList() {
         return sessionList;
-    }
-
-    public Set<Shard> getOwnedShardList() {
-        return ownedShardList;
     }
 
 //    public Set<Shard> getJoinedShardList() {
